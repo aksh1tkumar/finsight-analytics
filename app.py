@@ -4,13 +4,13 @@ import plotly.express as px
 import tempfile
 
 from pathlib import Path
-from io import BytesIO
 
 from parser import load_financial_data
 from analyze import prepare_financial_data
 from checks import calculate_ratios, detect_anomalies
 from interpreter import interpret_flags
 from risk_summary import generate_risk_summary
+from excel_report import build_excel_report, report_filename
 
 st.set_page_config(
 page_title="FinSight Analytics",
@@ -521,70 +521,19 @@ st.divider()
 
 st.subheader("Download Financial Analysis Report")
 
-anomaly_records = []
-
-for year, flags in all_flags.items():
-
-    for flag in flags:
-
-        anomaly_records.append({
-            "Financial Year": year,
-            "Anomaly": flag["message"],
-            "Severity": flag["severity"],
-            "Explanation": flag["explanation"],
-            "Risk": flag["risk"],
-            "Management Question": flag["question"]
-        })
-
-anomalies_df = pd.DataFrame(
-    anomaly_records,
-    columns=[
-        "Financial Year",
-        "Anomaly",
-        "Severity",
-        "Explanation",
-        "Risk",
-        "Management Question"
-    ]
+report_bytes = build_excel_report(
+    company_name=company_name,
+    financial_data=financial_data,
+    all_ratios=all_ratios,
+    all_flags=all_flags,
+    selected_year=selected_year,
+    selected_risk=risk
 )
 
-output = BytesIO()
-
-with pd.ExcelWriter(
-    output,
-    engine="xlsxwriter"
-) as writer:
-
-    financial_df.T.to_excel(
-        writer,
-        sheet_name="Financial Statements"
-    )
-
-    ratios_df.to_excel(
-        writer,
-        sheet_name="Financial Ratios"
-    )
-
-    anomalies_df.to_excel(
-        writer,
-        sheet_name="Risk Assessment",
-        index=False
-    )
-
-    for worksheet in writer.sheets.values():
-
-        worksheet.set_column("A:A", 28)
-        worksheet.set_column("B:F", 24)
-        worksheet.freeze_panes(1, 1)
-
-    writer.sheets["Risk Assessment"].set_column(
-        "D:F", 55
-    )
-
 st.download_button(
-    label="Download Excel Analysis Report",
-    data=output.getvalue(),
-    file_name="Financial_Analysis_Report.xlsx",
+    label="Download Professional Excel Financial Dashboard",
+    data=report_bytes,
+    file_name=report_filename(company_name, selected_year),
     mime=(
         "application/vnd.openxmlformats-"
         "officedocument.spreadsheetml.sheet"
