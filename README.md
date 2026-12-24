@@ -210,7 +210,7 @@ Financial statements from companies such as TCS and Swiggy have also been used d
 
 ## Author
 
-**Akshit Panwar**
+**Akshit Kumar**
 
 B.Com (Hons.) | Shri Ram College of Commerce  
 University of Delhi
