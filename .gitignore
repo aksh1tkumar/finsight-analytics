@@ -1,0 +1,22 @@
+# Python virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Sensitive information
+.env
+.streamlit/secrets.toml
+
+# Temporary files
+*.tmp
+~$*
+
+# Editor settings
+.vscode/
+
+# Generated reports
+reports/
