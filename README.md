@@ -10,7 +10,7 @@ The application converts multi-year financial statements into actionable insight
 
 Access the deployed application through Streamlit Community Cloud.
 
-[Launch FinSight Analytics](https://finsight-analytics-2nfiqtx7hl6psrhjxseyrz.streamlit.app)
+[Launch FinSight Analytics]([https://finsight-analytics-2nfiqtx7hl6psrhjxseyrz.streamlit.app](https://finsight-financial-analyzer.streamlit.app/?utm_source=chatgpt.com))
 
 ## Project Objectives
 
